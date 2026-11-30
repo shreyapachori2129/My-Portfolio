@@ -1,0 +1,16 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{background:#050505}body{@apply bg-ink text-cream font-body font-light;overflow-x:clip}
+:focus-visible{outline:2px solid #FF5FBF;outline-offset:4px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:59;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6))}
+.h-display{font-family:'Archivo Black';line-height:.85;letter-spacing:-.03em;text-transform:uppercase}
+@keyframes glitchA{0%,100%{transform:translate(0);clip-path:inset(0 0 85% 0)}15%{transform:translate(-5px,1px);clip-path:inset(15% 0 58% 0)}30%{transform:translate(4px,-2px);clip-path:inset(42% 0 32% 0)}45%{transform:translate(-6px,0);clip-path:inset(68% 0 12% 0)}60%{transform:translate(3px,2px);clip-path:inset(24% 0 54% 0)}75%{transform:translate(-3px,-1px);clip-path:inset(52% 0 22% 0)}90%{transform:translate(5px,1px);clip-path:inset(8% 0 74% 0)}}
+@keyframes glitchB{0%,100%{transform:translate(0);clip-path:inset(72% 0 5% 0)}18%{transform:translate(5px,-1px);clip-path:inset(8% 0 68% 0)}34%{transform:translate(-4px,2px);clip-path:inset(50% 0 28% 0)}52%{transform:translate(6px,0);clip-path:inset(28% 0 46% 0)}68%{transform:translate(-5px,-1px);clip-path:inset(64% 0 16% 0)}84%{transform:translate(3px,2px);clip-path:inset(18% 0 60% 0)}}
+@keyframes glitchSkew{0%,86%,100%{transform:skewX(0deg)}88%{transform:skewX(-6deg) translateX(3px)}92%{transform:skewX(4deg) translateX(-3px)}96%{transform:skewX(0deg)}}
+.glitch-text{position:relative}
+.glitch-text::before,.glitch-text::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none}
+.glitch-text::before{color:#FF5FBF;opacity:.75;animation:glitchA .42s steps(2,end) infinite}
+.glitch-text::after{color:#67E8F9;opacity:.6;animation:glitchB .36s steps(2,end) infinite}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(pointer:fine){body,a,button{cursor:none}}
