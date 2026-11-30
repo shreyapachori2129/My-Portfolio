@@ -53,7 +53,7 @@ function Backdrop({ ready }: { ready: boolean }) {
     return () => { cancelAnimationFrame(id); removeEventListener('mousemove', mv); removeEventListener('resize', rs) }
   }, [])
   return (<>
-    {ready && fine && !reduce && !saveData && (
+    {ready && !reduce && !saveData && (
       <video
         src="bg-video.mp4"
         autoPlay
@@ -385,7 +385,7 @@ function Hero() {
 function About() {
   const card = 'group relative overflow-hidden transition-transform duration-300 hover:-translate-y-1'
   return (
-    <section id="about" className="mx-auto max-w-6xl px-6 py-24 text-ink md:px-12 md:py-28">
+    <section id="about" className="mx-auto max-w-6xl px-5 py-16 text-ink md:px-12 md:py-28">
       {/* Editorial Moodboard Header */}
       <div className="relative mb-10 flex flex-col items-center text-center md:mb-12">
         <div className="mb-6 self-start text-left font-ui text-[10px] uppercase tracking-[0.22em] text-ink/65 md:absolute md:left-0 md:top-0 md:mb-0">
@@ -618,7 +618,7 @@ function Panel({ i, setI }: { i: number; setI: (n: number | null) => void }) {
 
 function Works({ open, setOpen }: { open: number | null; setOpen: (n: number | null) => void }) {
   return (
-    <section id="works" className="mx-auto max-w-7xl px-6 py-32">
+    <section id="works" className="mx-auto max-w-7xl px-5 py-16 md:px-6 md:py-32">
       <Title className="text-center">Works<span className="animate-pulse text-pink"> :</span></Title>
       <Suspense fallback={null}><CdSlider projects={projects} paused={open !== null} onOpen={setOpen} /></Suspense>
       <AnimatePresence>{open !== null && <Panel i={open} setI={setOpen} />}</AnimatePresence>
@@ -630,7 +630,7 @@ function Tracklist() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 70%', 'end 60%'] })
   const h = useSpring(scrollYProgress, { stiffness: 80, damping: 20 })
   return (
-    <section className="mx-auto max-w-5xl px-6 py-32">
+    <section className="mx-auto max-w-5xl px-5 py-16 md:px-6 md:py-32">
       <Title>Tracklist</Title>
       <div ref={ref} className="relative mt-12 pl-8">
         <div className="absolute bottom-0 left-0 top-0 w-px bg-cream/10"><motion.div style={{ scaleY: h }} className="h-full origin-top bg-pink" /></div>
@@ -643,7 +643,7 @@ function Tracklist() {
 
 function Skills() {
   return (
-    <section className="overflow-hidden py-24" aria-label="Skills">
+    <section className="overflow-hidden py-14 md:py-24" aria-label="Skills">
       {skills.map((row, r) => <div key={r} className="group my-4 flex w-max animate-marquee hover:[animation-play-state:paused]" style={{ animationDirection: r ? 'reverse' : 'normal' }}>
         {[...row, ...row, ...row, ...row].map((s, i) => <span key={i} className="mx-2 whitespace-nowrap rounded-full border border-cream/20 px-6 py-3 font-ui transition-all hover:border-pink hover:text-pink hover:shadow-[0_0_24px_rgba(255,95,191,.5)]">{s}</span>)}</div>)}
     </section>)
@@ -651,7 +651,7 @@ function Skills() {
 
 function Achievements() {
   return (
-    <section className="py-24"><div className="mx-auto max-w-6xl px-6"><Title>Achievements</Title></div>
+    <section className="py-16 md:py-24"><div className="mx-auto max-w-6xl px-5 md:px-6"><Title>Achievements</Title></div>
       <div className="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 md:px-16" data-lenis-prevent-wheel>
         {achievements.map(a => <motion.div key={a} whileHover={{ rotateY: 8, rotateX: -4, y: -6, boxShadow: '0 20px 50px rgba(255,95,191,.25)' }} style={{ transformPerspective: 800 }}
           className="min-h-[200px] w-72 shrink-0 snap-center rounded-2xl border border-cream/10 p-6 font-ui text-xl">{a}</motion.div>)}</div>
@@ -679,7 +679,7 @@ function Connect() {
   const labelCls = 'block font-mono text-[10px] uppercase tracking-[0.22em] text-smoke transition-colors group-focus-within:text-pink'
 
   return (
-    <section id="connect" className="mx-auto max-w-5xl px-6 py-32">
+    <section id="connect" className="mx-auto max-w-5xl px-5 py-16 md:px-6 md:py-32">
       <h2 className="font-serif text-[clamp(2.5rem,7vw,6rem)] italic leading-[0.95]">Let's make something people can't scroll past.</h2>
       <div className="mt-12 flex flex-wrap gap-4">
         <Magnetic><a href={`mailto:${EMAIL}`} onClick={copy} className={`${btn} inline-block`}>{EMAIL}</a></Magnetic>
@@ -885,9 +885,9 @@ export default function App() {
       </div>
       {[0, 1].map(g => (
         <div key={g}>
-          <div className="pointer-events-none relative h-[32vh] md:h-[40vh]" aria-hidden>
-            <div className={`absolute inset-x-0 top-0 h-28 bg-gradient-to-b ${g === 0 ? 'from-ink' : 'from-cream'} to-transparent`} />
-            <div className={`absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t ${g === 0 ? 'from-cream' : 'from-ink'} to-transparent`} />
+          <div className="pointer-events-none relative h-16 md:h-[36vh]" aria-hidden>
+            <div className={`absolute inset-x-0 top-0 h-16 bg-gradient-to-b md:h-28 ${g === 0 ? 'from-ink' : 'from-cream'} to-transparent`} />
+            <div className={`absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t md:h-28 ${g === 0 ? 'from-cream' : 'from-ink'} to-transparent`} />
           </div>
           {g === 0 ? (
             <div className="bg-cream">
