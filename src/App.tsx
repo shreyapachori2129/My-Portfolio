@@ -716,14 +716,27 @@ function Connect() {
 function ForHimButton() {
   const [himOpen, setHimOpen] = useState(false)
 
+  const closeHim = useCallback(() => {
+    if (window.history.state?.modal === 'him') window.history.back()
+    else setHimOpen(false)
+  }, [])
+
   useEffect(() => {
     if (!himOpen) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setHimOpen(false)
+    if (window.history.state?.modal !== 'him') {
+      window.history.pushState({ modal: 'him' }, '')
     }
+    const onPop = () => setHimOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeHim()
+    }
+    window.addEventListener('popstate', onPop)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [himOpen])
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [himOpen, closeHim])
 
   return (
     <>
@@ -782,10 +795,11 @@ function ForHimButton() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => setHimOpen(false)}
+                  onClick={closeHim}
+                  aria-label="Back to portfolio"
                   className="rounded-full border border-cream/20 px-4 py-1.5 font-ui text-xs text-cream transition-colors hover:border-red-400 hover:text-red-400"
                 >
-                  Close
+                  ← Back
                 </button>
               </div>
             </div>
@@ -810,6 +824,16 @@ export default function App() {
     const f = (t: number) => { l.raf(t); id = requestAnimationFrame(f) }; id = requestAnimationFrame(f)
     return () => { cancelAnimationFrame(id); l.destroy(); lenisRef.current = null }
   }, [ready])
+  // Sync project panel with browser Back button
+  useEffect(() => {
+    if (openProject === null) return
+    if (window.history.state?.modal !== 'project') {
+      window.history.pushState({ modal: 'project' }, '')
+    }
+    const onPop = () => setOpenProject(null)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [openProject])
   // After panel closes (openProject becomes null), execute any pending navigation
   useEffect(() => {
     if (openProject !== null) return
@@ -839,11 +863,18 @@ export default function App() {
     const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(e.target.id)), { threshold: 0.15, rootMargin: '-20% 0px -45% 0px' });
     ;['home', 'about', 'works', 'connect'].forEach(i => { const el = document.getElementById(i); el && io.observe(el) }); return () => io.disconnect()
   }, [ready])
+  const handleSetOpenProject = useCallback((n: number | null) => {
+    if (n === null && window.history.state?.modal === 'project') {
+      window.history.back()
+      return
+    }
+    setOpenProject(n)
+  }, [])
   const navigateTo = useCallback((id: string) => {
     // Store the target so the useEffect below can scroll after panel unmounts
     pendingNav.current = id
-    setOpenProject(null)
-  }, [])
+    handleSetOpenProject(null)
+  }, [handleSetOpenProject])
   return (<>
     <Backdrop ready={ready} /><Cursor /><Toaster position="bottom-center" />
     <motion.div style={{ scaleX: scrollYProgress }} className="fixed inset-x-0 top-0 z-[70] h-0.5 origin-left bg-pink" />
@@ -864,7 +895,7 @@ export default function App() {
             </div>
           ) : (
             <div className="bg-ink/95" style={{ backgroundImage: 'radial-gradient(ellipse 75% 60% at 85% 85%,rgba(194,24,122,.10),transparent 65%)' }}>
-              <Works open={openProject} setOpen={setOpenProject} /><Tracklist /><Skills /><Achievements /><Connect />
+              <Works open={openProject} setOpen={handleSetOpenProject} /><Tracklist /><Skills /><Achievements /><Connect />
             </div>
           )}
         </div>
