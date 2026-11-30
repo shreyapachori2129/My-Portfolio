@@ -30,6 +30,7 @@ function Backdrop({ ready }: { ready: boolean }) {
   const glow = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null)
   const saveData = typeof navigator !== 'undefined' && !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData
   useEffect(() => {
+    if (!fine || reduce) return
     const m = { x: innerWidth / 2, y: innerHeight / 2 }, g = { ...m }
     const mv = (e: MouseEvent) => { m.x = e.clientX; m.y = e.clientY }
     addEventListener('mousemove', mv)
@@ -38,11 +39,10 @@ function Backdrop({ ready }: { ready: boolean }) {
     const ps = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), z: Math.random() * 0.8 + 0.2, s: Math.random() * 6 }))
     let id = 0
     const f = (t: number) => {
-      if (!fine) { m.x = innerWidth / 2 + Math.sin(t / 3000) * innerWidth * 0.3; m.y = innerHeight / 2 + Math.sin(t / 2300 + 1) * innerHeight * 0.25 }
       g.x += (m.x - g.x) * 0.06; g.y += (m.y - g.y) * 0.06
       if (glow.current) glow.current.style.transform = `translate(${g.x - 350}px,${g.y - 350}px)`
       ctx.clearRect(0, 0, c.width, c.height)
-      if (!reduce) for (const p of ps) {
+      for (const p of ps) {
         p.y -= 0.00008 * p.z; if (p.y < 0) p.y = 1
         const x = p.x * c.width + (m.x - c.width / 2) * -0.02 * p.z + Math.sin(t / 2000 + p.s) * 8
         ctx.fillStyle = `rgba(245,242,234,${0.15 + p.z * 0.3})`; ctx.fillRect(x, p.y * c.height, p.z * 2, p.z * 2)
@@ -53,7 +53,7 @@ function Backdrop({ ready }: { ready: boolean }) {
     return () => { cancelAnimationFrame(id); removeEventListener('mousemove', mv); removeEventListener('resize', rs) }
   }, [])
   return (<>
-    {ready && !reduce && !saveData && (
+    {ready && fine && !reduce && !saveData && (
       <video
         src="bg-video.mp4"
         autoPlay
@@ -344,19 +344,19 @@ function Hero() {
     return () => cancelAnimationFrame(id)
   }, [])
   return (
-    <section id="home" className="relative grid min-h-screen items-center gap-8 px-6 pb-24 pt-28 md:grid-cols-[1.18fr_0.82fr] md:px-16">
+    <section id="home" className="relative grid min-h-[100dvh] items-center gap-8 overflow-x-clip px-6 pb-24 pt-24 md:grid-cols-[1.18fr_0.82fr] md:px-16 md:pt-28">
       <div className="z-10 min-w-0">
-        <motion.p initial={{ opacity: 0, skewX: -8 }} animate={{ opacity: 1, skewX: 0 }} transition={{ delay: 0.1 }} className="font-serif text-7xl italic">Hi!,</motion.p>
-        <p className="mt-10 font-serif text-3xl">I am</p>
-        <h1 className="h-display text-[clamp(2.6rem,13.5vw,5.75rem)] md:text-[clamp(3.2rem,7.6vw,8.2rem)]">
+        <motion.p initial={{ opacity: 0, skewX: -8 }} animate={{ opacity: 1, skewX: 0 }} transition={{ delay: 0.1 }} className="font-serif text-6xl italic sm:text-7xl">Hi!,</motion.p>
+        <p className="mt-6 font-serif text-2xl sm:mt-10 sm:text-3xl">I am</p>
+        <h1 className="h-display text-[clamp(2.15rem,11.2vw,5.75rem)] md:text-[clamp(3.2rem,7.6vw,8.2rem)]">
           <ScrambleWord word="SHREYA" delay={0.15} />
           <ScrambleWord word="PACHORI" delay={0.35} />
         </h1>
-        <p className="mt-3 font-ui text-[clamp(1.25rem,2.6vw,2.2rem)] font-semibold text-pink">a{' '}
+        <p className="mt-3 font-ui text-[clamp(1.15rem,2.6vw,2.2rem)] font-semibold text-pink">a{' '}
           <AnimatePresence mode="wait"><motion.span key={ri} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} className="inline-block">{roles[ri]}</motion.span></AnimatePresence></p>
       </div>
       <div className="flex flex-col items-center">
-        <div className="relative mx-auto aspect-square w-full max-w-[560px]" onMouseEnter={() => { setFast(true); spin.current.hover = true }} onMouseLeave={() => { setFast(false); spin.current.hover = false; setTilt('') }}
+        <div className="relative mx-auto aspect-square w-full max-w-[270px] sm:max-w-[380px] md:max-w-[560px]" onMouseEnter={() => { setFast(true); spin.current.hover = true }} onMouseLeave={() => { setFast(false); spin.current.hover = false; setTilt('') }}
           onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); setTilt(`perspective(900px) rotateY(${((e.clientX - r.left) / r.width - 0.5) * 16}deg) rotateX(${-((e.clientY - r.top) / r.height - 0.5) * 16}deg)`) }}>
           <div className={`absolute inset-0 rounded-full bg-pink blur-[80px] transition-opacity ${fast ? 'opacity-30' : 'opacity-15'}`} />
           <motion.div style={{ transform: tilt }} className="absolute inset-0 transition-transform duration-200">
@@ -740,13 +740,13 @@ function ForHimButton() {
 
   return (
     <>
-      <div className="fixed bottom-6 right-6 z-[90] md:bottom-8 md:right-8">
+      <div className="fixed bottom-5 right-5 z-[90] md:bottom-8 md:right-8">
         <Magnetic>
           <button
             type="button"
             onClick={() => setHimOpen(true)}
             aria-label="for HIM"
-            className="group relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-red-500/90 bg-[#d9430d] shadow-[0_0_28px_rgba(239,68,68,0.75),0_0_56px_rgba(220,38,38,0.45)] transition-all duration-300 hover:scale-105 hover:border-red-400 hover:shadow-[0_0_40px_rgba(239,68,68,0.95),0_0_80px_rgba(220,38,38,0.7)] md:h-24 md:w-24"
+            className="group relative flex h-16 w-16 items-center justify-center rounded-full border-2 border-red-500/90 bg-[#d9430d] shadow-[0_0_24px_rgba(239,68,68,0.75),0_0_48px_rgba(220,38,38,0.45)] transition-all duration-300 hover:scale-105 hover:border-red-400 hover:shadow-[0_0_40px_rgba(239,68,68,0.95),0_0_80px_rgba(220,38,38,0.7)] md:h-24 md:w-24"
           >
             <span
               aria-hidden
@@ -777,7 +777,7 @@ function ForHimButton() {
             role="dialog"
             aria-modal
             aria-label="for HIM"
-            className="fixed inset-0 z-[120] flex h-screen w-screen flex-col bg-[#0b090e]"
+            className="fixed inset-0 z-[120] flex h-[100dvh] w-full flex-col bg-[#0b090e]"
           >
             <div className="flex shrink-0 items-center justify-between border-b border-cream/10 bg-[#0b090e] px-5 py-3 md:px-8">
               <div className="flex items-center gap-3">
@@ -819,7 +819,7 @@ export default function App() {
   const done = useCallback(() => setReady(true), [])
   const { scrollYProgress } = useScroll()
   useEffect(() => {
-    if (reduce || !ready) return
+    if (reduce || !ready || !fine) return
     const l = new Lenis({ anchors: true, allowNestedScroll: true }); lenisRef.current = l; let id = 0
     const f = (t: number) => { l.raf(t); id = requestAnimationFrame(f) }; id = requestAnimationFrame(f)
     return () => { cancelAnimationFrame(id); l.destroy(); lenisRef.current = null }

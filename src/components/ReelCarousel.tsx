@@ -132,7 +132,7 @@ export default function ReelCarousel({ reels }: { reels: Reel[] }) {
           anim.current.dragging = false
           anim.current.target = Math.round(anim.current.pos)
         }}
-        className="relative isolate z-10 flex h-[400px] w-full cursor-grab items-center justify-center overflow-hidden active:cursor-grabbing sm:h-[460px] md:h-[500px]"
+        className="relative isolate z-10 flex h-[400px] w-full touch-pan-y cursor-grab items-center justify-center overflow-hidden active:cursor-grabbing sm:h-[460px] md:h-[500px]"
         style={{ perspective: '1200px', transformStyle: 'preserve-3d' }}
       >
         <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-pink/15 blur-[90px]" />

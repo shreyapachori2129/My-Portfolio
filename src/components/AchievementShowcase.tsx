@@ -149,7 +149,7 @@ export default function AchievementShowcase({ photos }: { photos: AchievementPho
           anim.current.dragging = false
           anim.current.target = Math.round(anim.current.pos)
         }}
-        className="relative isolate z-10 flex h-[340px] w-full cursor-grab items-center justify-center overflow-hidden active:cursor-grabbing sm:h-[410px] md:h-[460px]"
+        className="relative isolate z-10 flex h-[340px] w-full touch-pan-y cursor-grab items-center justify-center overflow-hidden active:cursor-grabbing sm:h-[410px] md:h-[460px]"
         style={{ perspective: '1400px', transformStyle: 'preserve-3d' }}
       >
         {/* Cinematic ambient spotlight behind center frame */}

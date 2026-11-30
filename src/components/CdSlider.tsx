@@ -253,7 +253,7 @@ export default function CdSlider({
           anim.current.dragging = false
           anim.current.target = Math.round(anim.current.pos)
         }}
-        className="relative isolate z-10 my-2 flex h-[340px] w-full cursor-grab items-center justify-center active:cursor-grabbing sm:h-[400px] md:h-[450px]"
+        className="relative isolate z-10 my-2 flex h-[340px] w-full touch-pan-y cursor-grab items-center justify-center active:cursor-grabbing sm:h-[400px] md:h-[450px]"
         style={{ perspective: '1300px', transformStyle: 'preserve-3d' }}
       >
         <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-pink/15 blur-[100px]" />
