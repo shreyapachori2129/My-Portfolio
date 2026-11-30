@@ -1,7 +1,5 @@
 // ALL COPY LIVES HERE — edit freely.
 export const EMAIL='pachorishreya2129@gmail.com'
-export const PHONE='8815064861'
-export const WHATSAPP_URL='https://wa.me/918815064861'
 export const LINKS={instagram:'https://instagram.com/mainkavinhi',linkedin:'https://www.linkedin.com/in/shreya-pachori21/'}
 export const FORM_ENDPOINT='https://formspree.io/f/YOUR_ID'
 export const roles=['Creative Strategist','Hook Writer','Brand Storyteller','Campaign Builder']

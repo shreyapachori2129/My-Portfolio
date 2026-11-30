@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useInView, useScroll, useSpring } from 'framer
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import toast, { Toaster } from 'react-hot-toast'
-import { EMAIL, LINKS, PHONE, WHATSAPP_URL, about, achievementPhotos, achievements, projects, roles, skills, stats, tracks } from './data/content'
+import { EMAIL, LINKS, about, achievementPhotos, achievements, projects, roles, skills, stats, tracks } from './data/content'
 
 const CdSlider = lazy(() => import('./components/CdSlider'))
 const ReelCarousel = lazy(() => import('./components/ReelCarousel'))
@@ -683,7 +683,6 @@ function Connect() {
       <h2 className="font-serif text-[clamp(2.5rem,7vw,6rem)] italic leading-[0.95]">Let's make something people can't scroll past.</h2>
       <div className="mt-12 flex flex-wrap gap-4">
         <Magnetic><a href={`mailto:${EMAIL}`} onClick={copy} className={`${btn} inline-block`}>{EMAIL}</a></Magnetic>
-        <Magnetic><a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={`${btn} inline-block`}>WhatsApp · {PHONE}</a></Magnetic>
         <Magnetic><a href={LINKS.instagram} target="_blank" rel="noreferrer" className={`${btn} inline-block`}>Instagram @mainkavinhi</a></Magnetic>
         <Magnetic><a href={LINKS.linkedin} target="_blank" rel="noreferrer" className={`${btn} inline-block`}>LinkedIn</a></Magnetic>
       </div>
