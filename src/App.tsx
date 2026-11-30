@@ -715,25 +715,65 @@ function Connect() {
 
 function ForHimButton() {
   const [himOpen, setHimOpen] = useState(false)
+  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const depthRef = useRef(0)
+  const closingAllRef = useRef(false)
+  const resettingRef = useRef(false)
 
   const closeHim = useCallback(() => {
-    if (window.history.state?.modal === 'him') window.history.back()
-    else setHimOpen(false)
+    if (window.history.state?.modal === 'him') {
+      closingAllRef.current = true
+      window.history.go(-(depthRef.current + 1))
+    } else {
+      setHimOpen(false)
+    }
   }, [])
 
   useEffect(() => {
     if (!himOpen) return
+    depthRef.current = 0
+    closingAllRef.current = false
+    resettingRef.current = false
     if (window.history.state?.modal !== 'him') {
-      window.history.pushState({ modal: 'him' }, '')
+      window.history.pushState({ modal: 'him', depth: 0 }, '')
     }
-    const onPop = () => setHimOpen(false)
+    const onPop = () => {
+      if (resettingRef.current) {
+        resettingRef.current = false
+        depthRef.current = 0
+        return
+      }
+      if (!closingAllRef.current && window.history.state?.modal === 'him') {
+        depthRef.current = window.history.state.depth ?? Math.max(0, depthRef.current - 1)
+        iframeRef.current?.contentWindow?.postMessage({ type: 'him:back' }, '*')
+        return
+      }
+      closingAllRef.current = false
+      depthRef.current = 0
+      setHimOpen(false)
+    }
+    const onMsg = (e: MessageEvent) => {
+      if (e.source !== iframeRef.current?.contentWindow) return
+      const type = e.data?.type
+      if (type === 'him:push') {
+        depthRef.current += 1
+        window.history.pushState({ modal: 'him', depth: depthRef.current }, '')
+      } else if (type === 'him:back-request') {
+        window.history.back()
+      } else if (type === 'him:reset' && depthRef.current > 0) {
+        resettingRef.current = true
+        window.history.go(-depthRef.current)
+      }
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeHim()
     }
     window.addEventListener('popstate', onPop)
+    window.addEventListener('message', onMsg)
     window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('popstate', onPop)
+      window.removeEventListener('message', onMsg)
       window.removeEventListener('keydown', onKey)
     }
   }, [himOpen, closeHim])
@@ -803,7 +843,7 @@ function ForHimButton() {
                 </button>
               </div>
             </div>
-            <iframe src="him-three-trains-v3.html" title="for HIM" className="h-full w-full flex-1 border-0 bg-ink" />
+            <iframe ref={iframeRef} src="him-three-trains-v3.html" title="for HIM" className="h-full w-full flex-1 border-0 bg-ink" />
           </motion.div>
         )}
       </AnimatePresence>
